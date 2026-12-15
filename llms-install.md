@@ -27,7 +27,8 @@ Ask the user to paste the key. Don't guess it, and don't write it into any file 
 Set it up as an MCP server in Cline's own settings, not in the user's project:
 
 - Don't call the endpoint with curl or a script to "install" it, and don't save the key in a project `.env` file. The server only shows up in Cline once it's in `cline_mcp_settings.json`.
-- The file is the one that opens from the Cline panel: MCP Servers icon, Configure tab, Configure MCP Servers. For the Cline CLI it's `~/.cline/data/settings/cline_mcp_settings.json`.
+- The file is the one that opens from the Cline panel: MCP, Installed tab, Edit Configuration (in older versions: MCP Servers icon, Configure tab, Configure MCP Servers). For the Cline CLI it's `~/.cline/data/settings/cline_mcp_settings.json`.
+- Don't look for FormatJet in a tool catalog such as Composio. It isn't there; it's added directly as a remote server.
 
 Add this entry under `mcpServers` in `cline_mcp_settings.json`, keeping any servers already there. Set `"type"` exactly as shown: without it, Cline uses the older SSE transport and the connection fails.
 
@@ -44,7 +45,7 @@ Add this entry under `mcpServers` in `cline_mcp_settings.json`, keeping any serv
 
 ## Check it works
 
-1. After saving the settings, the server should show in the MCP Servers panel's Installed tab as connected with 7 tools: `list_formats`, `convert_file`, `create_upload`, `create_job`, `get_job`, `extract_markdown`, `delete_file`.
+1. After saving the settings, the server should show in Cline's MCP panel, Installed tab, as connected with 7 tools: `list_formats`, `convert_file`, `create_upload`, `create_job`, `get_job`, `extract_markdown`, `delete_file`.
 2. Call the `list_formats` tool through MCP (not with curl) with no arguments. It should return a list of conversions.
 
 ## Troubleshooting
