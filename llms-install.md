@@ -1,0 +1,52 @@
+# Installing the FormatJet MCP server (notes for AI agents)
+
+FormatJet's MCP server is hosted. Do not clone, build, or run anything. Only add a remote server entry to the user's MCP client settings.
+
+## What you need from the user
+
+One FormatJet API key. It starts with `fj_live_` or `fj_test_`.
+
+If the user has no key, tell them:
+
+1. Sign up at https://formatjet.com (the free plan includes 300 credits a month).
+2. Create a key at https://formatjet.com/app/api-keys.
+3. A test key (`fj_test_…`) is free to use for trying it out.
+
+Ask the user to paste the key. Don't guess it, and don't write it into any file that is committed to a repository.
+
+## Server details
+
+- Name: `formatjet`
+- URL: `https://mcp.formatjet.com/mcp`
+- Transport: Streamable HTTP
+- Header: `Authorization: Bearer <API key>`
+- No OAuth, no command, no arguments, no environment variables.
+
+## Cline
+
+Add this entry under `mcpServers` in `cline_mcp_settings.json`, keeping any servers already there:
+
+```json
+"formatjet": {
+  "type": "streamableHttp",
+  "url": "https://mcp.formatjet.com/mcp",
+  "headers": {
+    "Authorization": "Bearer <API key>"
+  },
+  "disabled": false
+}
+```
+
+## Check it works
+
+1. After saving the settings, the server should show as connected with 7 tools: `list_formats`, `convert_file`, `create_upload`, `create_job`, `get_job`, `extract_markdown`, `delete_file`.
+2. Call `list_formats` with no arguments. It should return a list of conversions.
+
+## Troubleshooting
+
+- **401 / `unauthorized`:** the key is wrong, revoked, or missing the `Bearer ` prefix. Ask the user to check the key in https://formatjet.com/app/api-keys.
+- **The client asks to sign in with OAuth:** this client doesn't support custom headers for remote servers. Use a client that does, such as Cline, Claude Code or Cursor.
+- **A file on the user's computer is too large to send:** use `create_upload`, `PUT` the file to the URL it returns, then call `create_job` and `get_job`.
+- **A conversion takes longer than 50 seconds:** the tool returns a `job_id`. Call `get_job` with it to wait for the result.
+
+Docs: https://formatjet.com/docs/mcp
